@@ -19,7 +19,7 @@ interface Prefs {
 const PrefsContext = createContext<Prefs>({
   lang: 'es',
   theme: 'dark',
-  downloadHref: 'https://optimizer.m2dominicanrd.com/download',
+  downloadHref: 'https://optimizer.m2dominican.com/download',
   setLang: () => undefined,
   setTheme: () => undefined,
 })

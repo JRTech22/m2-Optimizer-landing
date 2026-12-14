@@ -84,5 +84,5 @@ export function daysLeft(expiresAt: string): number {
 }
 
 export function storeUrlFor(version: string): string {
-  return `https://optimizer.m2dominicanrd.com/v/${version}`
+  return `https://optimizer.m2dominican.com/v/${version}`
 }

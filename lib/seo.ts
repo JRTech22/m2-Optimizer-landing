@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { COPY, LANGS, type Lang } from '@/lib/copy'
 
-export const SITE = 'https://optimizer.m2dominicanrd.com'
+export const SITE = 'https://optimizer.m2dominican.com'
 
 export const PUBLIC_PAGES = ['home', 'pricing', 'help', 'terms', 'privacy', 'contact'] as const
 export type PublicPage = (typeof PUBLIC_PAGES)[number]

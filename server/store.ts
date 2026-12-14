@@ -134,7 +134,7 @@ export async function touchDevice(fingerprint: string, version: string): Promise
 
 const RELEASE_DOC = 'wlRcYzT17u74kyFtKlGy'
 const DMA_DOC = '8tsjnErktPZKN5p7kgI4'
-export const SITE_ORIGIN = 'https://optimizer.m2dominicanrd.com'
+export const SITE_ORIGIN = 'https://optimizer.m2dominican.com'
 export const DOWNLOAD_URL = `${SITE_ORIGIN}/download`
 export const APP_INSTALLER_URL = `${SITE_ORIGIN}/M2Optimizer.appinstaller`
 
@@ -348,8 +348,10 @@ async function releaseData(): Promise<Record<string, unknown> | undefined> {
 export async function readCatalog(): Promise<Catalog> {
   const data = await releaseData()
   const version = typeof data?.version === 'string' ? data.version : ''
-  const url = typeof data?.urlupdate === 'string' ? data.urlupdate : ''
-  return { version, url, versions: asVersions(data?.versions) }
+  // urlfile is the raw file link; urlupdate holds the stable resolver URL served to apps.
+  const urlfile = typeof data?.urlfile === 'string' ? data.urlfile : ''
+  const urlupdate = typeof data?.urlupdate === 'string' ? data.urlupdate : ''
+  return { version, url: urlfile || urlupdate, versions: asVersions(data?.versions) }
 }
 
 export async function readRelease(): Promise<ReleaseRecord> {
@@ -382,7 +384,14 @@ export function keepLatestVersions(versions: VersionEntry[], pinned?: string): V
 }
 
 async function writeCatalog(catalog: Catalog): Promise<void> {
-  const payload = { version: catalog.version, urlupdate: catalog.url, versions: catalog.versions }
+  // urlupdate: stable same-origin resolver → the app (any version) hits an allowed host
+  // and follows the 302 to the direct Drive file. urlfile: the raw uploaded link.
+  const payload = {
+    version: catalog.version,
+    urlupdate: DOWNLOAD_URL,
+    urlfile: catalog.url,
+    versions: catalog.versions,
+  }
   const admin = await adminDb()
   if (admin) {
     await admin.collection('m2optimizer').doc(RELEASE_DOC).set(payload, { merge: true })

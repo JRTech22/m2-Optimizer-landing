@@ -16,7 +16,7 @@ export async function GET() {
     return Response.json({
       catalog,
       storeUrl: catalog.version ? versionedUrl(catalog.version) : '',
-      feedUrl: 'https://optimizer.m2dominicanrd.com/api/store',
+      feedUrl: 'https://optimizer.m2dominican.com/api/store',
       downloadUrl: DOWNLOAD_URL,
       licenses: licenses.map((item) => ({
         email: item.email,
